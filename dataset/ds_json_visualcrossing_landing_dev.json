@@ -25,14 +25,8 @@
 					"value": "@dataset().file_name",
 					"type": "Expression"
 				},
-				"folderPath": {
-					"value": "@concat(\n  'landing/visualcrossing/',\n  dataset().city,\n  '/year=', formatDateTime(dataset().date, 'yyyy'),\n  '/month=', formatDateTime(dataset().date, 'MM'),\n  '/day=', formatDateTime(dataset().date, 'dd')\n)",
-					"type": "Expression"
-				},
-				"fileSystem": {
-					"value": "@dataset().city",
-					"type": "Expression"
-				}
+				"folderPath": "visualcrossing",
+				"fileSystem": "landing"
 			}
 		},
 		"schema": {}
