@@ -24,7 +24,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "HttpServerLocation",
-				"relativeUrl": "SaoPaulo/2026-03-07?unitGroup=metric&key=TUA_CHAVE_AQUI"
+				"relativeUrl": "SaoPaulo/2026-03-07?unitGroup=metric&key=WNW9ETYW9CJNKNLTQ2FHY5ZS2"
 			}
 		},
 		"schema": {}

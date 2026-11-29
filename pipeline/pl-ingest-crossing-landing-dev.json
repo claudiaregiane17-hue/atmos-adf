@@ -49,7 +49,7 @@
 								"value": "@pipeline().parameters.date",
 								"type": "Expression"
 							},
-							"apikey": "RKFLHFEFBKAK6E6HTGXXTTEWL"
+							"apikey": "[https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/SaoPaulo/2026-03-07?unitGroup=metric&key=TUA_CHAVE_AQUI](https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/SaoPaulo/2026-03-07?unitGroup=metric&key=IWNW9ETYW9CJNKNLTQ2FHY5ZS2)"
 						}
 					}
 				],
