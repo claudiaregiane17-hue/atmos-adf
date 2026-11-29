@@ -23,7 +23,8 @@
 		"type": "Json",
 		"typeProperties": {
 			"location": {
-				"type": "HttpServerLocation"
+				"type": "HttpServerLocation",
+				"relativeUrl": "SaoPaulo/2026-03-07?unitGroup=metric&key=TUA_CHAVE_AQUI"
 			}
 		},
 		"schema": {}
