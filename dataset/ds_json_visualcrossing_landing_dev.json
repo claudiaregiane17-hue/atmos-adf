@@ -25,7 +25,7 @@
 					"value": "@dataset().file_name",
 					"type": "Expression"
 				},
-				"folderPath": "visualcrossing",
+				"folderPath": "@concat('landing/visualcrossing/', dataset().city, '/year=', dataset().year, '/month=', dataset().month)",
 				"fileSystem": "atmos-landing-dev-001"
 			}
 		},
