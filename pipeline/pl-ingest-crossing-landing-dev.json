@@ -3,27 +3,6 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "web_get_apikey",
-				"type": "WebActivity",
-				"dependsOn": [],
-				"policy": {
-					"timeout": "0.12:00:00",
-					"retry": 0,
-					"retryIntervalInSeconds": 30,
-					"secureOutput": false,
-					"secureInput": false
-				},
-				"userProperties": [],
-				"typeProperties": {
-					"method": "GET",
-					"url": "https://https://kv-atmos-dev-westus2-006.vault.azure.net//secrets/visualcrossing-api-key-dev/f7e53f9238184f4f9fa5250984c1793d?api-version=2025-07-01  {vaultBaseUrl}/secrets/{secret-name}/{secret-version}?api-version=2025-07-01  ",
-					"authentication": {
-						"type": "MSI",
-						"resource": "https://vault.azure.net/.default"
-					}
-				}
-			},
-			{
 				"name": "copy_visualcrossing_to_landing",
 				"type": "Copy",
 				"dependsOn": [],
@@ -36,10 +15,74 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
+					"source": {
+						"type": "JsonSource",
+						"storeSettings": {
+							"type": "HttpReadSettings",
+							"requestMethod": "GET"
+						},
+						"formatSettings": {
+							"type": "JsonReadSettings"
+						}
+					},
+					"sink": {
+						"type": "JsonSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						},
+						"formatSettings": {
+							"type": "JsonWriteSettings"
+						}
+					},
 					"enableStaging": false
-				}
+				},
+				"inputs": [
+					{
+						"referenceName": "ds_json_visualcrossing_rsc_dev",
+						"type": "DatasetReference",
+						"parameters": {
+							"city": {
+								"value": "@pipeline().parameters.city",
+								"type": "Expression"
+							},
+							"date": {
+								"value": "@pipeline().parameters.date",
+								"type": "Expression"
+							},
+							"apikey": "RKFLHFEFBKAK6E6HTGXXTTEWL"
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "ds_json_visualcrossing_landing_dev",
+						"type": "DatasetReference",
+						"parameters": {
+							"city": {
+								"value": "@pipeline().parameters.city",
+								"type": "Expression"
+							},
+							"date": {
+								"value": "@pipeline().parameters.date",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@concat(dataset().city, '/', dataset().date, '?unitGroup=metric&key=', dataset().api_key)",
+								"type": "Expression"
+							}
+						}
+					}
+				]
 			}
 		],
+		"parameters": {
+			"city": {
+				"type": "string"
+			},
+			"date": {
+				"type": "string"
+			}
+		},
 		"folder": {
 			"name": "Visualcrossing"
 		},
