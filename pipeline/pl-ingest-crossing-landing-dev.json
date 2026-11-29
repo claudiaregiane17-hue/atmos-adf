@@ -90,10 +90,10 @@
 				"userProperties": [],
 				"typeProperties": {
 					"method": "GET",
-					"url": "https://vkv-atmos-dev-westus2-006.vault.azure.net/visualcrossing-api-key-dev/f7e53f9238184f4f9fa5250984c1793d?api-version=2025-07-01",
+					"url": "https://kv-atmos-dev-westus2-006.vault.azure.net/secrets/visualcrossing-api-key-dev?f7e53f9238184f4f9fa5250984c1793dapi-version=2025-07-01",
 					"authentication": {
 						"type": "MSI",
-						"resource": "https://vault.azure.net/"
+						"resource": "https://vault.azure.net"
 					}
 				}
 			}
