@@ -127,12 +127,19 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "date",
-					"value": "@utcnow('yyyy-MM-dd'"
+					"value": "@utcnow('yyyy-MM-dd')"
 				}
 			}
 		],
 		"parameters": {
 			"city": {
+				"type": "string",
+				"defaultValue": "brasilia"
+			},
+			"month": {
+				"type": "string"
+			},
+			"year": {
 				"type": "string"
 			}
 		},
