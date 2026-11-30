@@ -9,10 +9,13 @@
 			"city": {
 				"type": "string"
 			},
-			"date": {
+			"month": {
 				"type": "string"
 			},
 			"file_name": {
+				"type": "string"
+			},
+			"year": {
 				"type": "string"
 			}
 		},
@@ -25,7 +28,10 @@
 					"value": "@dataset().file_name",
 					"type": "Expression"
 				},
-				"folderPath": "@concat('landing/visualcrossing/', dataset().city, '/year=', dataset().year, '/month=', dataset().month)",
+				"folderPath": {
+					"value": "@concat('landing/visualcrossing/', dataset().city, '/year=', dataset().year, '/month=', dataset().month)",
+					"type": "Expression"
+				},
 				"fileSystem": "atmos-landing-dev-001"
 			}
 		},

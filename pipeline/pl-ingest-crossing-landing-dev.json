@@ -72,12 +72,16 @@
 								"value": "@pipeline().parameters.city",
 								"type": "Expression"
 							},
-							"date": {
-								"value": "@pipeline().parameters.date",
+							"month": {
+								"value": "@pipeline().parameters.month",
 								"type": "Expression"
 							},
 							"file_name": {
 								"value": "@concat('atmos_', pipeline().parameters.city, '_', formatDateTime(utcNow(), 'yyyyMMddHHmmss'), '.json')",
+								"type": "Expression"
+							},
+							"year": {
+								"value": "@pipeline().parameters.year",
 								"type": "Expression"
 							}
 						}
@@ -112,6 +116,12 @@
 			},
 			"date": {
 				"type": "string"
+			},
+			"month": {
+				"type": "String"
+			},
+			"year": {
+				"type": "String"
 			}
 		},
 		"folder": {
