@@ -143,10 +143,10 @@
 		},
 		"variables": {
 			"date": {
-				"type": "String"
+				"type": "Array"
 			},
 			"date_list": {
-				"type": "String"
+				"type": "Arry"
 			}
 		},
 		"folder": {
