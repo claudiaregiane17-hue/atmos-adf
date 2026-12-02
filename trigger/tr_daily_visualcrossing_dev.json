@@ -5,7 +5,17 @@
 			"ddd"
 		],
 		"runtimeState": "Started",
-		"pipelines": [],
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "pl-ingest-crossing-landing-dev_daily",
+					"type": "PipelineReference"
+				},
+				"parameters": {
+					"city": "brasilia"
+				}
+			}
+		],
 		"type": "ScheduleTrigger",
 		"typeProperties": {
 			"recurrence": {
